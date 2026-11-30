@@ -1,12 +1,11 @@
 # Third-party notices
 
-## Phaser 3
-- Files: `vendor/phaser.min.js`, license text in `vendor/PHASER_LICENSE.txt`
-- License: MIT, Copyright (c) 2024 Richard Davey, Phaser Studio Inc.
-- https://phaser.io
+## Phaser 3.80.1
+- Files: `vendor/phaser.min.js`; licence in `vendor/PHASER_LICENSE.txt`
+- Licence: MIT, Copyright (c) 2024 Richard Davey, Phaser Studio Inc. https://phaser.io
 
 ## Python build tools (not shipped to players)
-`tools/*.py` use Pillow (HPND), NumPy (BSD-3-Clause), SciPy (BSD-3-Clause) and, optionally, OpenCV (Apache-2.0) and `oxipng` (MIT) for lossless PNG recompression. They are only needed to regenerate or optimise assets.
+`tools/*.py` use Pillow (HPND), NumPy (BSD-3-Clause), SciPy (BSD-3-Clause), Playwright (Apache-2.0), and optionally OpenCV (Apache-2.0), oxipng (MIT) and FFmpeg.
 
-## Add anything else here
-Fonts, music, sound, sprites or code from other people go in this file with: name, author, license, link, and what you changed. Also add the credit to `js/data/credits.js` if the license requires attribution (CC BY does).
+## Adding anything else
+Record name, author, licence, link and what you changed here. Add the credit to `js/data/credits.js` if the licence requires attribution.

@@ -1,5 +1,5 @@
 # Hand-test checklist
-Automated headless checks are listed in docs/STATUS.md (Session 7). The boxes below still need a human on REAL hardware.
+Automated headless checks are in `tools/browser_tests/`. The boxes below need a human on real hardware.
 
 ## Phone (landscape; open the served URL on the phone, same Wi-Fi)
 - [ ] Portrait shows "Turn your phone sideways"; landscape hides it.

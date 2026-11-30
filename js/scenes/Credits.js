@@ -8,7 +8,7 @@ class CreditsScene extends Phaser.Scene {
     const lines = this.fromTitle ? [] : ['— THE END —', 'The Naughty List is a little shorter.', '', ''];
     const C = CREDITS, blk = (head, body) => { const b = [].concat(body).filter(Boolean); if (b.length) lines.push(head, ...b, ''); };
     lines.push(C.title, C.version, '');
-    blk('Design & direction', [C.author, ...C.contributors]);
+    blk('Design & direction', [C.author]); blk('Community contributors', C.contributors);
     blk('Engine', C.engine); blk('Art', C.art); blk('Music & sound effects', C.audio); blk('Open source', [C.license, ...C.openSource]);
     blk('Still to come', C.stillToCome); blk('Special thanks', C.thanks);
     lines.push(C.closing, '', 'Press any key');

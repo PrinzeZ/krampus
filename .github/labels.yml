@@ -1,0 +1,11 @@
+- {name: good first issue, color: 7057ff}
+- {name: bug, color: d73a4a}
+- {name: enhancement, color: a2eeef}
+- {name: gameplay, color: fbca04}
+- {name: UI, color: 0e8a16}
+- {name: art, color: f9d0c4}
+- {name: audio, color: c5def5}
+- {name: documentation, color: 0075ca}
+- {name: easy, color: bfdadc}
+- {name: medium, color: fef2c0}
+- {name: hard, color: e99695}

@@ -1,3 +1,5 @@
+> Historical planning document (original brief). The game as built is described in DESIGN.md.
+
 # KRAMPUS: THE NAUGHTY LIST
 ## Game Design & Production Bible — Prototype 0.1
 

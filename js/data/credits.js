@@ -7,14 +7,14 @@ const GAME_VERSION = '0.3.0';
 const CREDITS = {
   title: 'KRAMPUS: THE NAUGHTY LIST',
   version: 'Story build ' + GAME_VERSION,
-  author: '',                    // <-- YOUR NAME / STUDIO (shown under "Design & direction"); leave '' to hide the line
-  contributors: [],              // e.g. ['Mira K. - NPC side sprites', 'Joe - playtesting']
-  art: 'Pixel art & painted cinematics: project assets',        // <-- say who drew them (and "AI-assisted" if that is true; see docs/LICENSING.md)
-  audio: ['Original compositions rendered by code', '(tools/make_audio.py) - replace them with real recordings!'],
+  author: 'Ibraheem Mohammed Basheer · Creator & sole developer · Technical Team, FOSS Club',
+  contributors: [],                // community contributors are listed in their own section of the roll (see CONTRIBUTORS.md)
+  art: 'Art direction, sprite editing, animation & integration: Ibraheem Mohammed Basheer · Some source sprites AI-assisted',
+  audio: ['Original music and sound effects synthesised in code by Ibraheem Mohammed Basheer (tools/make_audio.py)'],
   engine: 'Phaser 3 (MIT) · JavaScript · HTML5 Canvas',
-  license: 'Code: MIT License · see LICENSE and docs/LICENSING.md',
-  openSource: ['Fork it. Draw a sprite. Fix a bug. Add a quest.', 'See CONTRIBUTING.md'],
-  stillToCome: 'Hand-drawn walk cycles · real voice and music · more side quests',
+  license: 'Code: MIT · Art, story & audio: CC BY 4.0 · see LICENSE, LICENSE-ASSETS.md',
+  openSource: ['Open-source organization: FOSS', 'Technical Team, FOSS Club', 'Fork it. Draw a sprite. Fix a bug. Add a quest.', 'See CONTRIBUTING.md'],
+  stillToCome: 'Community contributions and future improvements',
   thanks: [],                    // e.g. ['Everyone who tested it on their phone']
   closing: 'Thank you for playing.',
 };

@@ -1,0 +1,11 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: for f in js/*.js js/*/*.js; do node --check "$f" || exit 1; done
+      - run: python3 -m py_compile tools/*.py tools/browser_tests/*.py
