@@ -3,8 +3,8 @@
 A top-down pixel RPG with turn-based combat, set in a snowy taiga village. Two siblings visit their grandmother for Christmas. One angry letter to Santa later, one of them is taken by Krampus.
 
 **Stack:** JavaScript + [Phaser 3](https://phaser.io) (vendored in `vendor/`). No build step, no npm install. Version 0.3.0.
-**Creator:** Ibraheem Mohammed Basheer, Technical Team, FOSS Club.
-**Status:** playable end to end (about 20-30 minutes). This repository is the FOSS Club's first open-source competition project: find bugs, fix them, polish, add features.
+**Creator:** Ibraheem Mohammed Basheer, Technical Team, FOSS Club TKMCE.
+**Status:** playable end to end (about 20-30 minutes). This repository is the FOSS Club TKMCE's first open-source competition project: find bugs, fix them, polish, add features.
 
 ## Run it
 ```
