@@ -1,0 +1,482 @@
+html,body{margin:0;height:100%;background:#05060c;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;color:#e8dcc8}
+#wrap{position:relative;width:100vw;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center}
+#game{position:absolute;inset:0}
+#game canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+#ui{position:absolute;left:0;top:0;width:960px;height:540px;transform-origin:0 0;pointer-events:none}
+#ui>*{pointer-events:auto}
+.hidden{display:none!important}
+#menu{position:absolute;inset:0;background:rgba(4,6,16,.72);display:flex;align-items:center;justify-content:center}
+.mwin{width:840px;height:470px;background:linear-gradient(#1a1626,#120f1c);border:3px solid #7a2630;box-shadow:0 0 0 2px #0a0810,0 0 40px #000;display:flex;flex-direction:column;position:relative}
+.tabs{display:flex;gap:2px;background:#0c0912;border-bottom:2px solid #3a1c24;padding:6px 6px 0}
+.tab{background:#201a2e;color:#b9a98f;border:0;padding:9px 16px;font:inherit;font-size:15px;cursor:pointer;border-radius:4px 4px 0 0}
+.tab.on{background:#7a2630;color:#fff1d6}.tab:hover{background:#3a2a44}.tab.on:hover{background:#8d2c38}
+.x{margin-left:auto;background:none;border:0;color:#b9a98f;font-size:20px;cursor:pointer;padding:0 12px}
+.mbody{flex:1;overflow:auto;padding:14px 18px;font-size:15px;line-height:1.45}
+.status{background:#0c0912;border-top:2px solid #3a1c24;padding:8px 18px;font-size:14px;color:#cdbfa8}.coin{color:#f0c850}
+h3,h4,h5{font-family:Georgia,serif;margin:8px 0 6px;color:#f4d9a8;font-weight:normal}h4{font-size:16px;border-bottom:1px solid #3a2a38;padding-bottom:3px}
+.cols{display:flex;gap:18px;height:100%}.list{flex:1.2}.side{flex:1;border-left:1px solid #3a2a38;padding-left:16px}.list.wide{width:100%}
+.slot{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#211a2d;border:1px solid #3a2a44;color:#e8dcc8;padding:4px 10px;margin:3px 0;font:inherit;cursor:pointer}
+.slot:hover,.slot.sel{background:#3a2436;border-color:#b0434f}.slot:disabled{opacity:.45;cursor:default}.slot em{color:#8fd2a0;font-style:normal;font-size:12px}.slot small{color:#a89a86}
+.price{margin-left:auto;color:#f0c850}
+.ic{display:inline-block;width:32px;height:32px;flex:none;object-fit:contain;image-rendering:pixelated}
+.det .ic{float:left;margin-right:12px;width:48px;height:48px;margin-bottom:12px}.det h3{margin-top:0;padding-top:4px}.det p{clear:both}
+button{font:inherit}.btns{display:flex;gap:8px;margin-top:8px}
+.btns button,.center button,.search button,.box button{background:#7a2630;color:#fff1d6;border:0;padding:7px 16px;cursor:pointer}.btns button:hover,.search button:hover{background:#a3303c}
+.ghost{background:#2c2438!important;color:#cdbfa8!important}
+.dim{color:#8a7d6e}.center{text-align:center;padding-top:40px}.msg{color:#8fd2a0;min-height:1.4em}.ok{color:#8fd2a0}.warn{color:#e0a060}
+.gslot{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #2c2438}.gslot b{width:110px;color:#f4d9a8;font-weight:normal}.gslot .ghost{margin-left:auto;padding:3px 10px;border:0;cursor:pointer}
+.obj{font-family:Georgia,serif;font-size:17px;color:#ffd99a}.note{background:#211a2d;border-left:3px solid #7a2630;padding:4px 12px;margin:6px 0}.note p{margin:2px 0;font-family:Georgia,serif;font-style:italic;color:#cdbfa8}
+.srow{display:flex;justify-content:space-between;align-items:center;background:#211a2d;border:1px solid #3a2a44;padding:10px 14px;margin:8px 0}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:5}.box{background:#1a1626;border:2px solid #b0434f;padding:20px 28px;text-align:center}
+.phone{width:300px;height:400px;margin:-4px auto 0;background:#0b0b12;border:6px solid #2a2a38;border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
+.pbar{display:flex;justify-content:space-between;background:#16162a;padding:6px 14px;font-size:12px;color:#9aa}.pscr{flex:1;overflow:auto;padding:10px;background:#101624;font-size:13px}.pnav{background:#16162a;padding:6px;text-align:center}.pnav button{background:none;border:0;color:#8ab;cursor:pointer}
+.apps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-top:30px}.apps button{width:80px;height:80px;background:#1d2a44;color:#cde;border:0;border-radius:14px;cursor:pointer;font-size:12px}.apps i{display:block;font-style:normal;font-size:26px}
+.bubble{background:#1e3a5a;border-radius:12px;padding:6px 10px;margin:8px 0;color:#dfeaff}.bubble b{display:block;color:#8ab;font-size:11px}
+.search{display:flex;gap:4px}.search input{flex:1;background:#0b1020;border:1px solid #345;color:#dfeaff;padding:6px;font:inherit;min-width:0}.result h5{color:#9cf;font-size:15px}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#3a2a44}
+#btns{position:fixed;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:20;opacity:.55;transition:opacity .2s}#btns:hover{opacity:1}
+#btns button{width:34px;height:30px;background:#120e1c;color:#e8dcc8;border:1px solid #7a2630;border-radius:4px;font-size:16px;cursor:pointer;padding:0}#btns button:hover{background:#7a2630}
+
+/* settings tab */
+.set .vrow,.set .krow{display:grid;align-items:center;gap:10px;padding:4px 0}
+.set .vrow{grid-template-columns:140px 1fr 56px}.set .vrow .vv{text-align:right;color:#f4d9a8}
+.set input[type=range]{width:100%;accent-color:#c8323c;cursor:pointer}
+.set .krow{grid-template-columns:200px 1fr 110px;border-bottom:1px solid #2c2438}.set .krow .kk{color:#f4d9a8}.set .krow em{color:#8fd2a0;font-style:normal}
+.set .krow button{background:#7a2630;color:#fff1d6;border:0;padding:6px 12px;cursor:pointer}.set .krow button:hover{background:#a3303c}
+#menu .padf{outline:3px solid #ffd99a;outline-offset:1px}
+/* on-screen touch controls */
+#touch{position:fixed;inset:0;pointer-events:none;z-index:15;user-select:none;-webkit-user-select:none;touch-action:none}
+#touch>*{pointer-events:auto}
+#joy{position:absolute;left:3vmin;bottom:4vmin;width:26vmin;height:26vmin;min-width:110px;min-height:110px;border-radius:50%;background:rgba(18,14,28,.45);border:2px solid rgba(240,200,140,.45);touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:rgba(240,200,140,.55);border:2px solid rgba(255,230,180,.8);pointer-events:none}
+#tbtns{position:absolute;right:3vmin;bottom:4vmin;display:grid;grid-template-columns:auto auto;gap:10px;align-items:end;justify-items:end}
+#tbtns button{touch-action:none;width:12vmin;height:12vmin;min-width:54px;min-height:54px;border-radius:50%;border:2px solid rgba(240,200,140,.55);background:rgba(18,14,28,.55);color:#f6e6c4;font:bold 13px Georgia,serif}
+#tbtns button.big{width:18vmin;height:18vmin;min-width:78px;min-height:78px;font-size:26px;grid-column:2;background:rgba(122,38,48,.7)}
+#tbtns button.on{background:rgba(200,50,60,.85)}
+
+/* KRAMPUS pixel UI pass: squared corners, chunky oxblood borders, cold parchment text. */
+html,body{font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;background:#070812;color:#e7dcc7}
+#menu{background:rgba(3,5,13,.82);image-rendering:pixelated}
+.mwin{
+  width:840px;height:470px;box-sizing:border-box;
+  background:#100d19;
+  border:5px solid #8f2938;border-radius:0;
+  box-shadow:0 0 0 4px #080711, inset 0 0 0 3px #351a2a, 8px 8px 0 #03040a;
+  position:relative;
+}
+.mwin:before,.mwin:after{content:"";position:absolute;width:12px;height:12px;background:#c04a4c;z-index:2}
+.mwin:before{left:-5px;top:-5px;box-shadow:824px 0 #c04a4c,0 456px #c04a4c,824px 456px #c04a4c}
+.mwin:after{right:12px;top:10px;width:6px;height:6px;background:#e0ad6b;box-shadow:-810px 438px #e0ad6b}
+.tabs{background:#090812;border-bottom:4px solid #672331;padding:7px 7px 0;gap:4px}
+.tab{background:#211725;color:#b9a991;border:2px solid #4d2632;padding:8px 13px;font: bold 13px "Trebuchet MS","Segoe UI",Verdana,sans-serif;cursor:pointer;border-radius:0;text-transform:uppercase}
+.tab.on{background:#782635;color:#fff0d4;border-color:#c04b4c;box-shadow:inset 0 -3px #421722}
+.tab:hover{background:#51202e}
+.x{margin-left:auto;background:#321622;border:2px solid #8f2938;color:#f0c6a0;font:bold 18px "Trebuchet MS","Segoe UI",Verdana,sans-serif}
+.mbody{font:14px/1.45 "Trebuchet MS","Segoe UI",Verdana,sans-serif;color:#e7dcc7}
+.status{background:#090812;border-top:3px solid #672331;font:12px "Trebuchet MS","Segoe UI",Verdana,sans-serif;color:#c9bba4}
+h3,h4,h5{font-family:Georgia,"Palatino Linotype","Times New Roman",serif;font-weight:normal;color:#e8b96f}
+h4{border-bottom:2px solid #4d2632}
+.slot{background:#1b1522;border:2px solid #402433;color:#e7dcc7;padding:4px 9px;font:13px "Trebuchet MS","Segoe UI",Verdana,sans-serif}
+.slot:hover,.slot.sel{background:#43202d;border-color:#c04b4c}
+.btns button,.center button,.search button,.box button{background:#7e2534;color:#fff0d4;border:2px solid #c04b4c;padding:7px 16px;font:bold 13px "Trebuchet MS","Segoe UI",Verdana,sans-serif;border-radius:0;box-shadow:3px 3px 0 #08060c}
+.btns button:hover,.search button:hover{background:#a53642}
+.ghost{background:#29202b!important;border:2px solid #654050!important}
+.obj{font-family:Georgia,"Palatino Linotype","Times New Roman",serif}.note,.srow{font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif}
+.note{background:#1b1522;border-left:5px solid #8f2938}
+.srow{background:#1b1522;border:2px solid #402433}
+.modal .box{background:#100d19;border:4px solid #a33340;box-shadow:5px 5px 0 #05040a}
+.phone{border:5px solid #8f2938;border-radius:0;box-shadow:5px 5px 0 #05040a}
+.apps button{border:2px solid #6d2a39;border-radius:0;background:#211725;color:#e7dcc7}
+.set .krow button{background:#7e2534;border:2px solid #c04b4c;color:#fff0d4;font:bold 12px "Trebuchet MS","Segoe UI",Verdana,sans-serif}
+#menu .padf{outline:3px solid #f0c47d;outline-offset:1px}
+#btns button{border:2px solid #8f2938;border-radius:0;background:#100d19;font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif}
+#btns button:hover{background:#782635}
+.ic{image-rendering:pixelated;image-rendering:crisp-edges}
+#devtools{
+  position:absolute;right:10px;top:10px;width:236px;z-index:1000;
+  background:#100b17;border:4px solid #a33240;box-shadow:4px 4px 0 #03040a,inset 0 0 0 2px #451b2a;
+  color:#f1dfc1;padding:7px;font:11px "Trebuchet MS","Segoe UI",Verdana,sans-serif;pointer-events:auto;
+}
+#devtools.hidden{display:none!important}
+#devtools .dev-head{display:flex;justify-content:space-between;color:#f0bd75;font-weight:bold;letter-spacing:1px;border-bottom:2px solid #702332;padding:2px 3px 6px;margin-bottom:6px}
+#devtools .dev-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#devtools button{background:#211522;border:2px solid #69303c;color:#d9c9b1;padding:7px 4px;font:bold 10px "Trebuchet MS","Segoe UI",Verdana,sans-serif;cursor:pointer}
+#devtools button.active{background:#7c2534;border-color:#e4a66c;color:#fff0d4}
+#devtools kbd{display:block;color:#b99a7b;font:9px "Trebuchet MS","Segoe UI",Verdana,sans-serif;margin-top:3px}
+#devtools .dev-state{padding:7px 2px 2px;color:#a99a8e;font-size:9px;line-height:1.4}
+
+
+/* Legacy Halloween skin retained only as fallback; Christmas overrides below are authoritative. */
+.mwin{
+  border:16px solid transparent;
+  border-image-source:url("../assets/ui/ui_panel_frame.png");
+  border-image-slice:24 fill;
+  border-image-width:16px;
+  border-image-repeat:stretch;
+  background:#1b121e;
+  box-shadow:6px 6px 0 #030208;
+}
+.tabs{background:#100b16;border-bottom:3px solid #7a2030}
+.tab{
+  border:8px solid transparent;
+  border-image-source:url("../assets/ui/ui_tab_idle.png");
+  border-image-slice:8 fill;
+  border-image-width:8px;
+  border-image-repeat:stretch;
+  background:#211725;
+  border-radius:0;
+  padding:5px 12px;
+}
+.tab.on{
+  border-image-source:url("../assets/ui/ui_tab_active.png");
+  background:#782635;color:#fff0d4;
+  box-shadow:none;
+}
+.x,.btns button,.center button,.search button,.box button,.set .krow button{
+  border:8px solid transparent;
+  border-image-source:url("../assets/ui/ui_button.png");
+  border-image-slice:8 fill;
+  border-image-width:8px;
+  border-image-repeat:stretch;
+  background:#4b1c2b;color:#fff0d4;
+  border-radius:0;box-shadow:none;
+}
+.slot{
+  border:7px solid transparent;
+  border-image-source:url("../assets/ui/ui_button.png");
+  border-image-slice:8 fill;
+  border-image-width:7px;
+  border-image-repeat:stretch;
+  background:#211725;
+}
+.slot:hover,.slot.sel{border-image-source:url("../assets/ui/ui_tab_active.png");background:#51202e}
+.status{background:#0d0a14;border-top:4px solid #7a2030}
+.note,.srow{border:7px solid transparent;border-image-source:url("../assets/ui/ui_panel_frame.png");border-image-slice:24 fill;border-image-width:7px;border-image-repeat:stretch;background:#1b121e}
+.phone{border:10px solid transparent;border-image-source:url("../assets/ui/ui_panel_frame.png");border-image-slice:24 fill;border-image-width:10px;border-image-repeat:stretch;border-radius:0;background:#100d19}
+.apps button{border:8px solid transparent;border-image-source:url("../assets/ui/ui_button.png");border-image-slice:8 fill;border-image-width:8px;border-image-repeat:stretch;border-radius:0}
+.set input[type=range]{
+  appearance:none;height:12px;background:transparent;
+  background-image:url("../assets/ui/ui_slider_track.png");
+  background-repeat:repeat-x;background-size:100% 12px;
+}
+.set input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:16px;height:16px;background:transparent;
+  background-image:url("../assets/ui/ui_slider_knob.png");background-size:16px 16px;border:0;
+}
+.set input[type=range]::-moz-range-thumb{
+  width:16px;height:16px;background:#dd7e37;border:3px solid #be3d3e;border-radius:0;
+}
+.set .krow{border-bottom:2px solid #4d2632}
+#devtools{border:10px solid transparent;border-image-source:url("../assets/ui/ui_panel_frame.png");border-image-slice:24 fill;border-image-width:10px;border-image-repeat:stretch;background:#100d19;box-shadow:5px 5px 0 #030208}
+#devtools button{border:7px solid transparent;border-image-source:url("../assets/ui/ui_button.png");border-image-slice:8 fill;border-image-width:7px;border-image-repeat:stretch;background:#211522}
+#btns button{border:7px solid transparent;border-image-source:url("../assets/ui/ui_button.png");border-image-slice:8 fill;border-image-width:7px;border-image-repeat:stretch;border-radius:0}
+#touch #joy,#touch #tbtns button{border-radius:0;border:4px solid #8f2938;box-shadow:inset 0 0 0 2px #d17b3e;background:rgba(22,12,20,.82)}
+#touch #knob{border-radius:0;background:rgba(221,126,55,.65);border:2px solid #f0be70}
+
+/* Pixel-art UI texture sampling */
+.mwin,.tab,.x,.btns button,.center button,.search button,.box button,.set .krow button,
+.slot,.note,.srow,.phone,.apps button,#devtools,#devtools button,#btns button,
+#touch #joy,#touch #tbtns button,#touch #knob {
+  image-rendering: pixelated;
+}
+
+
+/* Physical handset presentation for the in-world P phone. */
+#menu:has(.device-phone) {
+  background: rgba(5, 6, 12, .78);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.device-phone {
+  position: relative; isolation: isolate; box-sizing: border-box;
+  width: 270px; height: 366px; margin: -2px auto 0; padding: 5px;
+  border: 3px solid #77777b !important; border-image: none !important;
+  border-radius: 25px !important;
+  background: linear-gradient(135deg,#a7a7a9 0%,#34343a 9%,#101116 23%,#27272e 78%,#090a0e 100%) !important;
+  box-shadow: 0 0 0 2px #09090c,0 8px 18px rgba(0,0,0,.7),inset 1px 1px 0 rgba(255,255,255,.32),inset -2px -2px 0 #050509;
+  overflow: hidden;
+}
+.device-phone::before {
+  content:"";position:absolute;z-index:8;top:5px;left:50%;transform:translateX(-50%);
+  width:66px;height:11px;border-radius:0 0 9px 9px;background:linear-gradient(#050609,#11131a);
+  border:1px solid #45464c;box-shadow:0 1px 1px rgba(255,255,255,.12);pointer-events:none;
+}
+.device-phone::after {
+  content:"";position:absolute;z-index:7;inset:2px;border-radius:21px;pointer-events:none;opacity:.17;
+  background:linear-gradient(118deg,rgba(255,255,255,.45),transparent 17%,transparent 72%,rgba(255,255,255,.12));
+}
+.device-phone .pbar {
+  min-height:27px;box-sizing:border-box;padding:10px 11px 5px;color:#d9dce5;
+  background:linear-gradient(#171922,#0d1018);border-bottom:1px solid #41424a;
+  font:10px/1.2 "Trebuchet MS","Segoe UI",Verdana,sans-serif;letter-spacing:.35px;
+}
+.device-phone .pscr {
+  position:relative;box-sizing:border-box;
+  background:radial-gradient(ellipse at 50% 0%,#273047 0%,#131b2b 54%,#0a101b 100%);
+  color:#e4e5e9;padding:13px 11px;image-rendering:pixelated;
+}
+.device-phone .pscr::after {
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.11;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(180,195,220,.22) 3px 4px);
+}
+.device-phone .pnav {
+  min-height:20px;box-sizing:border-box;padding:5px 8px 7px;background:#090c13;border-top:1px solid #373943;
+}
+.device-phone .pnav button {color:#c5c9d3;font:11px "Trebuchet MS","Segoe UI",Verdana,sans-serif}
+.phone-home-indicator {display:block;width:52px;height:3px;margin:1px auto 0;border-radius:3px;background:#9b9da5;opacity:.75}
+.device-phone .apps {gap:8px;padding-top:22px}
+.device-phone .apps button {
+  width:76px;height:76px;color:#e8e5df;background:linear-gradient(145deg,#343d50,#151b29);
+  border:2px solid #626777;border-radius:12px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),2px 3px 0 #080b12;font-size:11px;
+}
+.device-phone .apps i {color:#e7bd78;font-size:23px}
+.device-phone .bubble {
+  max-width:92%;background:#303d53;border:1px solid #53627b;border-radius:9px 9px 9px 2px;
+  box-shadow:1px 2px 0 rgba(0,0,0,.28);
+}
+.device-phone .search input {background:#090e18;border:1px solid #59647a;color:#e9e5da}
+.device-phone .search button {background:#3a465b;color:#f2dfbd;border:1px solid #7c8492}
+.device-phone .result {color:#dedce0;background:rgba(9,13,22,.48);border:1px solid rgba(129,143,167,.32);padding:9px;margin-top:10px}
+.device-phone .result h5 {color:#f0c982}
+.device-phone,.device-phone * {image-rendering:pixelated}
+@media (max-width:700px),(max-height:560px) {
+  .device-phone {width:238px;height:322px}
+  .device-phone .apps button {width:66px;height:66px}
+}
+/* Physical-resolution canvas: nearest-neighbour scaling preserves authored pixels. */
+#game canvas {
+  image-rendering:pixelated !important;
+  image-rendering:crisp-edges !important;
+  -ms-interpolation-mode:nearest-neighbor;
+}
+
+
+/* CHRISTMAS PIXEL UI — snowy timber, holly, cranberry enamel and warm brass. */
+:root { --xmas-ink:#101a2a; --xmas-deep:#17263a; --xmas-wood:#50301f; --xmas-red:#8f2638; --xmas-gold:#e6bd70; --xmas-ice:#b8d7ef; --xmas-cream:#f5ead0; }
+#menu { background:rgba(5,12,24,.84); }
+.mwin {
+  border:14px solid transparent;
+  border-image-source:url("../assets/ui/ui_christmas_dialogue_frame.png");
+  border-image-slice:42 fill;
+  border-image-width:14px;
+  border-image-repeat:stretch;
+  background:#142238;
+  color:var(--xmas-cream);
+  box-shadow:5px 6px 0 #070d17, 0 0 0 2px #9a7448;
+}
+.tabs { background:#101c2d; border-bottom:3px solid #c59a54; }
+.tab {
+  border:8px solid transparent;
+  border-image-source:url("../assets/ui/ui_christmas_button_wood.png");
+  border-image-slice:24 fill;
+  border-image-width:8px;
+  border-image-repeat:stretch;
+  background:#35251f;color:#eadbbd;border-radius:0;
+}
+.tab.on {
+  border-image-source:url("../assets/ui/ui_christmas_button_red.png");
+  background:#84283a;color:#fff0d5;box-shadow:0 2px 0 #4a1724;
+}
+.x,.btns button,.center button,.search button,.box button,.set .krow button {
+  border:8px solid transparent;
+  border-image-source:url("../assets/ui/ui_christmas_button_red.png");
+  border-image-slice:26 fill;
+  border-image-width:8px;
+  border-image-repeat:stretch;
+  background:#812638;color:#fff0d5;border-radius:0;box-shadow:none;
+}
+.x:hover,.btns button:hover,.center button:hover,.search button:hover,.box button:hover,.set .krow button:hover {
+  filter:brightness(1.18);
+}
+.slot {
+  border:7px solid transparent;
+  border-image-source:url("../assets/ui/ui_christmas_button_wood.png");
+  border-image-slice:24 fill;
+  border-image-width:7px;
+  border-image-repeat:stretch;
+  background:#2a2930;color:#f2e4c8;
+}
+.slot:hover,.slot.sel {
+  border-image-source:url("../assets/ui/ui_christmas_button_red.png");
+  background:#5d2631;
+}
+.status { background:#101b2b;border-top:3px solid #c49b58;color:#e9d9b7; }
+.note,.srow {
+  border:7px solid transparent;
+  border-image-source:url("../assets/ui/ui_christmas_dialogue_frame.png");
+  border-image-slice:44 fill;
+  border-image-width:7px;
+  border-image-repeat:stretch;
+  background:#17263a;color:#eee2c8;
+}
+.phone {
+  border:10px solid transparent;
+  border-image-source:url("../assets/ui/ui_christmas_dialogue_frame.png");
+  border-image-slice:44 fill;border-image-width:10px;border-image-repeat:stretch;
+  background:#111d30;
+}
+.apps button {
+  border:8px solid transparent;
+  border-image-source:url("../assets/ui/ui_christmas_button_wood.png");
+  border-image-slice:24 fill;border-image-width:8px;border-image-repeat:stretch;
+  border-radius:0;background:#283247;color:#f3e6ca;
+}
+.set input[type=range] { background-color:#17263a; }
+.set input[type=range]::-moz-range-thumb { background:#e0b665;border:3px solid #8f2638;border-radius:0; }
+.set .krow { border-bottom:2px solid #52647c; }
+#devtools {
+  border:10px solid transparent;
+  border-image-source:url("../assets/ui/ui_christmas_dialogue_frame.png");
+  border-image-slice:44 fill;border-image-width:10px;border-image-repeat:stretch;
+  background:#111d30;box-shadow:5px 5px 0 #060b13;
+}
+#devtools button,#btns button {
+  border:7px solid transparent;
+  border-image-source:url("../assets/ui/ui_christmas_button_wood.png");
+  border-image-slice:24 fill;border-image-width:7px;border-image-repeat:stretch;
+  background:#283247;color:#f0e3c9;
+}
+#devtools button.active,#btns button:hover {
+  border-image-source:url("../assets/ui/ui_christmas_button_red.png");
+  color:#fff0d4;
+}
+#touch #joy,#touch #tbtns button {
+  border-radius:0;border:4px solid #b88c51;
+  box-shadow:inset 0 0 0 2px #e3c27c;
+  background:rgba(18,31,50,.86);color:#f6e8c9;
+}
+#touch #tbtns button.big { background:rgba(137,37,55,.88); }
+#touch #knob { border-radius:0;background:rgba(210,169,93,.72);border:2px solid #f1d99b; }
+.mwin,.tab,.x,.btns button,.center button,.search button,.box button,.set .krow button,
+.slot,.note,.srow,.phone,.apps button,#devtools,#devtools button,#btns button,
+#touch #joy,#touch #tbtns button,#touch #knob { image-rendering:pixelated; }
+
+
+/* POST-LETTER STATE: the letter has been sent; the village UI turns ominous. */
+body.postmail-dark {
+  --xmas-ink:#0b0b12; --xmas-deep:#17141b; --xmas-wood:#211b1a;
+  --xmas-red:#57202a; --xmas-gold:#9d7652; --xmas-ice:#7c8b8e; --xmas-cream:#c9bca8;
+}
+body.postmail-dark #menu { background:rgba(3,4,9,.91); }
+body.postmail-dark .mwin {
+  border:14px solid transparent;
+  border-image-source:url("../assets/ui/ui_postmail_panel.png");
+  border-image-slice:54 fill;border-image-width:14px;border-image-repeat:stretch;
+  background:#17131a;color:#cbbca7;
+  box-shadow:6px 7px 0 #050509,0 0 0 2px #544037;
+}
+body.postmail-dark .tabs { background:#100e14;border-bottom:3px solid #76523e; }
+body.postmail-dark .tab,
+body.postmail-dark .slot,
+body.postmail-dark .apps button,
+body.postmail-dark #devtools button,
+body.postmail-dark #btns button {
+  border:8px solid transparent;
+  border-image-source:url("../assets/ui/ui_postmail_button_wood.png");
+  border-image-slice:42 fill;border-image-width:8px;border-image-repeat:stretch;
+  border-radius:0;background:#211b1a;color:#cdbda7;box-shadow:none;
+}
+body.postmail-dark .tab.on,
+body.postmail-dark .x,
+body.postmail-dark .btns button,
+body.postmail-dark .center button,
+body.postmail-dark .search button,
+body.postmail-dark .box button,
+body.postmail-dark .set .krow button,
+body.postmail-dark #devtools button.active {
+  border:8px solid transparent;
+  border-image-source:url("../assets/ui/ui_postmail_button_red.png");
+  border-image-slice:42 fill;border-image-width:8px;border-image-repeat:stretch;
+  border-radius:0;background:#4b2028;color:#e1c7a5;box-shadow:none;
+}
+body.postmail-dark .slot:hover,body.postmail-dark .slot.sel,
+body.postmail-dark .tab:hover { filter:brightness(1.2) sepia(.25); }
+body.postmail-dark .status { background:#100e14;border-top:3px solid #76523e;color:#bba78e; }
+body.postmail-dark .note,body.postmail-dark .srow,body.postmail-dark .phone,#devtools {
+  border:9px solid transparent;
+  border-image-source:url("../assets/ui/ui_postmail_dialogue_frame.png");
+  border-image-slice:48 fill;border-image-width:9px;border-image-repeat:stretch;
+  background:#17131a;color:#c9bba7;
+}
+body.postmail-dark .phone { background:#100f16; }
+body.postmail-dark .apps button { color:#d2c1a7; }
+body.postmail-dark .set input[type=range] { background:#211b20; }
+body.postmail-dark .set input[type=range]::-moz-range-thumb { background:#876047;border:3px solid #4b2028;border-radius:0; }
+body.postmail-dark .set .krow { border-bottom:2px solid #463b37; }
+body.postmail-dark #devtools { background:#151119;box-shadow:6px 6px 0 #050509; }
+body.postmail-dark #touch #joy,body.postmail-dark #touch #tbtns button {
+  border-radius:0;border:4px solid #76523e;
+  box-shadow:inset 0 0 0 2px #a07b57;background:rgba(20,15,19,.92);color:#d8c5a9;
+}
+body.postmail-dark #touch #tbtns button.big { background:rgba(83,29,39,.94); }
+body.postmail-dark #touch #knob { border-radius:0;background:rgba(120,82,57,.78);border:2px solid #b18a61; }
+body.postmail-dark .mwin,body.postmail-dark .tab,body.postmail-dark .x,
+body.postmail-dark .btns button,body.postmail-dark .center button,body.postmail-dark .search button,
+body.postmail-dark .box button,body.postmail-dark .slot,body.postmail-dark .note,
+body.postmail-dark .srow,body.postmail-dark .phone,body.postmail-dark .apps button,
+body.postmail-dark #devtools,body.postmail-dark #devtools button,body.postmail-dark #btns button {
+  image-rendering:pixelated;
+}
+
+
+/* FINAL UI REPAIR — frame art must stay on the edges; never stretch its wood centre over content. */
+.mwin {
+  border-image-slice: 54;
+  background: #11101a;
+  color: #eadfc9;
+}
+.note,.srow,.phone,#devtools {
+  border-image-slice: 44;
+  background-color: #171522;
+}
+.tabs { align-items: stretch; }
+.tab { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 12px; white-space: nowrap; }
+.tab.on { flex: 1 1 0; }
+.mbody { min-height: 0; }
+.slot { min-height: 46px; }
+.slot .ic { width: 34px; height: 34px; object-fit: contain; }
+
+body.postmail-dark .mwin {
+  border-image-slice: 54;
+  background: #17131a;
+  color: #d0c0ad;
+}
+body.postmail-dark .note,
+body.postmail-dark .srow,
+body.postmail-dark .phone,
+body.postmail-dark #devtools {
+  border-image-slice: 48;
+  background-color: #17131a;
+  color: #d0c0ad;
+}
+body.postmail-dark .mbody { color: #d0c0ad; }
+body.postmail-dark h3,
+body.postmail-dark h4,
+body.postmail-dark h5 { color: #c49368; }
+body.postmail-dark .dim { color: #a39382; }
+body.postmail-dark .obj { color: #c7a887; }
+body.postmail-dark .note p { color: #c8b6a3; }
+body.postmail-dark .msg { color: #b9a58e; }
+body.postmail-dark .coin { color: #c49368; }
+body.postmail-dark .tab { font-size: 12px; }
+body.postmail-dark .slot { background-color: #211b1a; }
+body.postmail-dark .status { color: #c7b59e; }
+
+/* ---- phone hardening (task: phone/gamepad) ---- */
+html,body{touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0;width:100%}
+#joy{left:calc(3vmin + env(safe-area-inset-left,0px));bottom:calc(4vmin + env(safe-area-inset-bottom,0px))}
+#tbtns{right:calc(3vmin + env(safe-area-inset-right,0px));bottom:calc(4vmin + env(safe-area-inset-bottom,0px))}
+#btns{top:calc(8px + env(safe-area-inset-top,0px))}
+body.no-touch-ui #touch{display:none!important}                    /* battle / cutscene / menus are tap-driven: keep the pad out of the way */
+#rotate{position:fixed;inset:0;z-index:99;background:#05060c;color:#f1e6cf;display:flex;align-items:center;justify-content:center;text-align:center;font:bold 22px/1.6 Georgia,serif}
+#rotate small{font:14px Trebuchet MS,sans-serif;color:#b9a98f}
+@media (hover:none) and (pointer:coarse){#touch #tbtns button{min-width:64px;min-height:64px}}
+
+
+/* ---- phone: keep the pad out of the way of the dialogue box and the HTML menus ---- */
+#joy::after{content:'';position:absolute;inset:-18px;border-radius:50%}           /* a more forgiving touch target for the thumb */
+body.menu-open #touch{display:none!important}
+body.dlg-open #joy,body.dlg-open #tbtns button:not(.big){display:none}
+body.dlg-open #tbtns{bottom:calc(47vh + env(safe-area-inset-bottom,0px))}          /* only A, raised above the dialogue frame */
+body.dlg-choice #touch{display:none!important}                                     /* the choices are tapped directly */

@@ -1,0 +1,6 @@
+{ "note": "Describes assets as shipped in this prototype. See docs/ASSETS.md.",
+  "tile_size": 32, "character_frame": [48, 64], "cinematic_size": [960, 540],
+  "characters": ["player_sister","player_brother","sibling_sister","sibling_brother","grandma","grandfather_child","villager_a","villager_b","merchant","postman","guard"],
+  "enemies": {"gingerbread_man":[48,48],"krampus":[96,128]}, "bosses": {"gingerbread_king":[96,96]},
+  "cinematics": ["menu_attic","p01_house_storm","p02_grandfather_writing","p03_letter_closeup","p04_candle_flicker","p05_window_slam","p06_silhouette","p07_attic_envelope","p08_posting","n01_bedroom","n02_doorway","n03_looming","n04_empty_bed","e01_scarf"],
+  "missing_p1": ["corrupted_elf","nutcracker","hollow_snowman","elf_manager","flodur","mother","priest","baker"] }

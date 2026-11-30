@@ -1,0 +1,2 @@
+{ "name": "krampus-the-naughty-list", "version": "0.3.0", "description": "Top-down RPG prototype: a snowy taiga village, a Christmas nightmare.", "license": "MIT",
+  "scripts": { "start": "python3 -m http.server 8000", "assets": "python3 tools/build_from_sheet.py" } }
