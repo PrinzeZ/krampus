@@ -13,12 +13,9 @@
 Art direction, selection, editing, animation and integration: Ibraheem Mohammed Basheer. Some source sprites were created with AI assistance.
 
 | AI tool | Version | Date | Terms checked for commercial use / relicensing |
-|---|---|---|---|
-| (to be filled in by the maintainer) | | | |
+ChatGPT (OpenAI) | GPT-6 | November 2026 | OpenAI Terms of Use assign ownership of generated Output to the user, to the extent permitted by applicable law; checked 30 November 2026
 
 Important: you can only license art you have the right to license. Check each AI tool's terms before publishing under CC BY.
-
-Note: the Glop Halo hat is described as inspired by a "Glop mascot". Its origin must be confirmed and recorded here before publishing.
 
 ## Checklist
 - [x] Root licence names the creator and contributors

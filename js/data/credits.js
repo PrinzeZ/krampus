@@ -13,7 +13,7 @@ const CREDITS = {
   audio: ['Original music and sound effects synthesised in code by Ibraheem Mohammed Basheer (tools/make_audio.py)'],
   engine: 'Phaser 3 (MIT) · JavaScript · HTML5 Canvas',
   license: 'Code: MIT · Art, story & audio: CC BY 4.0 · see LICENSE, LICENSE-ASSETS.md',
-  openSource: ['Open-source organization: FOSS', 'Technical Team, FOSS Club', 'Fork it. Draw a sprite. Fix a bug. Add a quest.', 'See CONTRIBUTING.md'],
+  openSource: ['Open-source organization: FOSSTKMCE', 'Technical Team, FOSS Club TKMCE', 'Fork it. Draw a sprite. Fix a bug. Add a quest.', 'See CONTRIBUTING.md'],
   stillToCome: 'Community contributions and future improvements',
   thanks: [],                    // e.g. ['Everyone who tested it on their phone']
   closing: 'Thank you for playing.',
